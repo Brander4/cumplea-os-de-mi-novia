@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Cumpleaños, Mi Amor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Plus+Jakarta+Sans:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff2d55;
+            --bg-dark: #0a0a0a;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: white;
+            margin: 0;
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+        .romantic { font-family: 'Dancing Script', cursive; }
+        
+        .view-container {
+            height: 100vh;
+            width: 100vw;
+            position: relative;
+        }
+        .view {
+            position: absolute;
+            inset: 0;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            text-align: center;
+            opacity: 0;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .view.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        #canvas-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+        }
+        .photo-frame {
+            border: 8px solid white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            transform: rotate(-2deg);
+            background: #1a1a1a;
+        }
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: var(--primary);
+            z-index: 100;
+            transition: width 0.3s ease;
+        }
+
+        .floating { animation: floating 3s ease-in-out infinite; }
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .fade-in { animation: fadeIn 1.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        img { width: 100%; height: 100%; object-fit: cover; }
+    </style>
+</head>
+<body onclick="handleGlobalClick(event)">
+
+    <div class="progress-bar" id="progress"></div>
+    <canvas id="canvas-hearts"></canvas>
+
+    <!-- AUDIO: Verifica que el archivo se llame turista.mp3 en tu carpeta -->
+    <audio id="mainAudio" loop preload="auto">
+        <source src="turista.mp3" type="audio/mpeg">
+        Tu navegador no soporta audio.
+    </audio>
+
+    <div class="view-container">
+        
+        <!-- PÁGINA 1: PORTADA -->
+        <section id="v1" class="view active bg-gradient-to-br from-black via-zinc-900 to-rose-950">
+            <div class="relative mb-8">
+                <div class="text-9xl floating">❤️</div>
+                <div class="absolute inset-0 blur-2xl bg-rose-500/20 rounded-full"></div>
+            </div>
+            <h1 class="romantic text-6xl md:text-8xl text-rose-500 mb-4 text-center">Para mi Turista favorita</h1>
+            <p id="start-hint" class="text-zinc-400 tracking-[0.3em] uppercase text-xs animate-pulse">Toca la pantalla para escuchar y empezar</p>
+        </section>
+
+        <!-- PÁGINA 2: EL TIEMPO -->
+        <section id="v2" class="view">
+            <h2 class="text-rose-400 uppercase tracking-widest text-sm mb-12">Haciendo que cada segundo cuente</h2>
+            <div class="grid grid-cols-2 gap-4 w-full max-w-sm">
+                <div class="glass p-6">
+                    <span id="days" class="text-5xl font-bold block">1409</span>
+                    <span class="text-xs text-zinc-500 uppercase">Días</span>
+                </div>
+                <div class="glass p-6">
+                    <span id="hours" class="text-5xl font-bold block">0</span>
+                    <span class="text-xs text-zinc-500 uppercase">Horas</span>
+                </div>
+            </div>
+            <p class="romantic text-3xl mt-12 text-zinc-300">Toda una vida por delante...</p>
+        </section>
+
+        <!-- PÁGINA 3: POEMA FIJO -->
+        <section id="v3" class="view">
+            <div class="glass p-8 w-full max-w-md flex flex-col items-center">
+                <h2 class="romantic text-4xl text-rose-500 mb-4">Un regalo de las estrellas</h2>
+                <div id="poem-content" class="text-sm text-zinc-200 leading-relaxed italic mb-6 min-h-[100px] flex items-center justify-center text-center">
+                    <button onclick="showFixedPoem(event)" class="bg-rose-600 hover:bg-rose-700 text-white px-6 py-3 rounded-full font-bold transition-all transform hover:scale-105">
+                        Leer Poema Mágico ✨
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PÁGINA 4: GALERÍA -->
+        <section id="v4" class="view">
+            <h2 class="romantic text-5xl mb-8">Nuestros Momentos</h2>
+            <div class="grid grid-cols-2 gap-2 max-w-xs">
+                <div class="h-32 bg-zinc-800 rounded-lg photo-frame -rotate-3 overflow-hidden">
+                    <img src="https://i.ibb.co/B2pKSGPV/image.jpg">
+                </div>
+                <div class="h-32 bg-zinc-800 rounded-lg photo-frame rotate-6 overflow-hidden mt-4">
+                    <img src="https://i.ibb.co/S4rT2M9G/image.jpg">
+                </div>
+                <div class="h-32 bg-zinc-800 rounded-lg photo-frame rotate-2 overflow-hidden">
+                    <img src="https://i.ibb.co/39nHM1L6/image.jpg">
+                </div>
+                <div class="h-32 bg-zinc-800 rounded-lg photo-frame -rotate-6 overflow-hidden -mt-4">
+                    <img src="https://i.ibb.co/B2pKSGPV/image.jpg">
+                </div>
+            </div>
+            <p class="mt-8 text-xs text-zinc-500 italic">Eres el mejor paisaje del viaje...</p>
+        </section>
+
+        <!-- PÁGINA 5: PROMESA -->
+        <section id="v5" class="view">
+            <div class="glass p-8 w-full max-w-md flex flex-col items-center">
+                <h2 class="romantic text-rose-500 text-5xl mb-6">Mi Promesa</h2>
+                <div class="w-16 h-1 bg-rose-500 mb-8 rounded-full"></div>
+                <p class="text-lg leading-relaxed text-zinc-200 italic">
+                    "Prometo seguir siendo tu equipo, tu refugio y la persona que celebre cada uno de tus logros como si fueran míos."
+                </p>
+                <div class="mt-8 text-xs uppercase text-rose-400 tracking-[0.4em] font-bold">Hoy y siempre</div>
+            </div>
+        </section>
+
+        <!-- PÁGINA 6: CARTA -->
+        <section id="v6" class="view">
+            <div class="glass p-6 max-w-sm text-left relative">
+                <div class="absolute -top-4 -left-4 text-4xl">💌</div>
+                <h2 class="romantic text-3xl text-rose-500 mb-4">¡Feliz Cumpleaños!</h2>
+                <p class="text-sm text-zinc-300 leading-relaxed">
+                    Hoy el mundo celebra que nació la mujer más increíble. Eres luz, eres magia y eres el viaje que nunca quiero terminar. Gracias por dejarme ser parte de tu vida y por estos 1409 días de felicidad absoluta. Espero que este día sea tan hermoso como tu corazón.
+                </p>
+                <p class="mt-4 text-right romantic text-2xl text-rose-400">Te amo infinitamente.</p>
+            </div>
+        </section>
+
+        <!-- PÁGINA 7: CIERRE -->
+        <section id="v7" class="view bg-black">
+            <h2 class="romantic text-7xl text-rose-500">¡Disfruta tu día!</h2>
+            <p class="mt-6 text-zinc-500 italic">Eres lo mejor que me ha pasado...</p>
+            <button onclick="reset(event)" class="mt-20 text-xs text-zinc-700 uppercase tracking-widest border border-zinc-800 px-6 py-2 rounded-full">Ver de nuevo</button>
+        </section>
+
+    </div>
+
+    <script>
+        let currentView = 1;
+        const totalViews = 7;
+        const audio = document.getElementById('mainAudio');
+        let audioStarted = false;
+
+        function showFixedPoem(e) {
+            e.stopPropagation();
+            const container = document.getElementById('poem-content');
+            container.innerHTML = `
+                <p class="fade-in text-zinc-200">
+                    Mil cuatrocientos nueve días,<br>
+                    recorriendo este camino a tu lado.<br>
+                    Fuiste turista en mi alma,<br>
+                    y hoy eres el lugar donde me he quedado.<br><br>
+                    Cada foto es un mundo,<br>
+                    cada risa es mi canción favorita.<br>
+                    Feliz cumpleaños, mi amor,<br>
+                    mi compañera, mi turista infinita.
+                </p>
+            `;
+        }
+
+        // Función mejorada para activar el audio
+        function handleGlobalClick(e) {
+            if (!audioStarted) {
+                // Forzamos la carga y reproducción
+                audio.load();
+                const playPromise = audio.play();
+                
+                if (playPromise !== undefined) {
+                    playPromise.then(() => {
+                        audioStarted = true;
+                        console.log("Audio iniciado correctamente");
+                    }).catch(error => {
+                        console.log("Error al reproducir audio:", error);
+                    });
+                }
+            }
+            
+            // Si el clic no fue en un botón, pasamos de página
+            if (e.target.tagName === 'BUTTON' || e.target.closest('button')) return;
+            if (currentView < totalViews) nextView();
+        }
+
+        function nextView() {
+            const current = document.getElementById(`v${currentView}`);
+            currentView++;
+            const next = document.getElementById(`v${currentView}`);
+            current.style.transform = "translateY(-20px)";
+            current.classList.remove('active');
+            setTimeout(() => {
+                next.classList.add('active');
+                updateProgress();
+            }, 300);
+        }
+
+        function reset(e) {
+            e.stopPropagation();
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            currentView = 1;
+            document.getElementById('v1').classList.add('active');
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const percent = (currentView / totalViews) * 100;
+            const progressBar = document.getElementById('progress');
+            if (progressBar) progressBar.style.width = `${percent}%`;
+        }
+
+        const TARGET_DAYS = 1409;
+        const startDate = new Date();
+        startDate.setDate(startDate.getDate() - TARGET_DAYS);
+        function updateTimer() {
+            const now = new Date();
+            const diff = now - startDate;
+            const dElem = document.getElementById('days');
+            const hElem = document.getElementById('hours');
+            if (dElem) dElem.innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+            if (hElem) hElem.innerText = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        }
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        const canvas = document.getElementById('canvas-hearts');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resize);
+        resize();
+        class Particle {
+            constructor() { this.reset(); }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height + 20;
+                this.size = Math.random() * 15 + 5;
+                this.speed = Math.random() * 1 + 0.5;
+                this.opacity = Math.random() * 0.5;
+            }
+            draw() { ctx.fillStyle = `rgba(255, 45, 85, ${this.opacity})`; ctx.font = `${this.size}px serif`; ctx.fillText('❤️', this.x, this.y); }
+            update() { this.y -= this.speed; if (this.y < -20) this.reset(); }
+        }
+        function initParticles() { for (let i = 0; i < 30; i++) particles.push(new Particle()); }
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animate);
+        }
+        initParticles();
+        animate();
+    </script>
+</body>
+</html>
