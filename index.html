@@ -2,304 +2,774 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Feliz Cumpleaños, Mi Amor</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Felices 4 Años Mi Amor 💙</title>
+    <!-- Tailwind CSS for modern responsive styling -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Plus+Jakarta+Sans:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for beautiful icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter and Dancing Script for romantic touch -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti for celebration effect -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
     <style>
-        :root {
-            --primary: #ff2d55;
-            --bg-dark: #0a0a0a;
-        }
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--bg-dark);
-            color: white;
-            margin: 0;
-            overflow: hidden;
-            touch-action: manipulation;
+            font-family: 'Inter', sans-serif;
+            background-color: #0b132b;
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-user-select: none;
         }
-        .romantic { font-family: 'Dancing Script', cursive; }
-        
-        .view-container {
-            height: 100vh;
-            width: 100vw;
-            position: relative;
+        .romantic-font {
+            font-family: 'Dancing Script', cursive;
         }
-        .view {
-            position: absolute;
-            inset: 0;
+        /* Custom scrollbar just in case */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 10px;
+        }
+        /* Neon Blue Glows */
+        .neon-glow {
+            text-shadow: 0 0 10px rgba(59, 130, 246, 0.8), 0 0 20px rgba(59, 130, 246, 0.4);
+        }
+        .neon-border {
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+        }
+        /* Tab transitions */
+        .tab-content {
             display: none;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 2rem;
-            text-align: center;
             opacity: 0;
-            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateY(15px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        .view.active {
-            display: flex;
+        .tab-content.active {
+            display: block;
             opacity: 1;
+            transform: translateY(0);
         }
-
-        #canvas-hearts {
-            position: fixed;
-            top: 0;
-            left: 0;
-            z-index: 0;
-            pointer-events: none;
+        /* Heart & Volleyball animations */
+        @keyframes bounce-slow {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(5deg); }
         }
-
-        .glass {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 24px;
+        .animate-bounce-slow {
+            animation: bounce-slow 4s infinite ease-in-out;
         }
-        .photo-frame {
-            border: 8px solid white;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
-            transform: rotate(-2deg);
-            background: #1a1a1a;
+        @keyframes pulse-soft {
+            0%, 100% { transform: scale(1); filter: brightness(1); }
+            50% { transform: scale(1.05); filter: brightness(1.15); }
         }
-        .progress-bar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 4px;
-            background: var(--primary);
-            z-index: 100;
-            transition: width 0.3s ease;
+        .animate-pulse-soft {
+            animation: pulse-soft 2s infinite ease-in-out;
         }
-
-        .floating { animation: floating 3s ease-in-out infinite; }
-        @keyframes floating {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-15px); }
-        }
-
-        .fade-in { animation: fadeIn 1.5s ease-in; }
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
-        img { width: 100%; height: 100%; object-fit: cover; }
     </style>
 </head>
-<body onclick="handleGlobalClick(event)">
+<body class="text-slate-100 flex flex-col justify-between min-h-screen pb-20">
 
-    <div class="progress-bar" id="progress"></div>
-    <canvas id="canvas-hearts"></canvas>
-
-    <!-- AUDIO: Verifica que el archivo se llame turista.mp3 en tu carpeta -->
-    <audio id="mainAudio" loop preload="auto">
-        <source src="turista.mp3" type="audio/mpeg">
-        Tu navegador no soporta audio.
-    </audio>
-
-    <div class="view-container">
-        
-        <!-- PÁGINA 1: PORTADA -->
-        <section id="v1" class="view active bg-gradient-to-br from-black via-zinc-900 to-rose-950">
-            <div class="relative mb-8">
-                <div class="text-9xl floating">❤️</div>
-                <div class="absolute inset-0 blur-2xl bg-rose-500/20 rounded-full"></div>
-            </div>
-            <h1 class="romantic text-6xl md:text-8xl text-rose-500 mb-4 text-center">Para mi Turista favorita</h1>
-            <p id="start-hint" class="text-zinc-400 tracking-[0.3em] uppercase text-xs animate-pulse">Toca la pantalla para escuchar y empezar</p>
-        </section>
-
-        <!-- PÁGINA 2: EL TIEMPO -->
-        <section id="v2" class="view">
-            <h2 class="text-rose-400 uppercase tracking-widest text-sm mb-12">Haciendo que cada segundo cuente</h2>
-            <div class="grid grid-cols-2 gap-4 w-full max-w-sm">
-                <div class="glass p-6">
-                    <span id="days" class="text-5xl font-bold block">1409</span>
-                    <span class="text-xs text-zinc-500 uppercase">Días</span>
-                </div>
-                <div class="glass p-6">
-                    <span id="hours" class="text-5xl font-bold block">0</span>
-                    <span class="text-xs text-zinc-500 uppercase">Horas</span>
-                </div>
-            </div>
-            <p class="romantic text-3xl mt-12 text-zinc-300">Toda una vida por delante...</p>
-        </section>
-
-        <!-- PÁGINA 3: POEMA FIJO -->
-        <section id="v3" class="view">
-            <div class="glass p-8 w-full max-w-md flex flex-col items-center">
-                <h2 class="romantic text-4xl text-rose-500 mb-4">Un regalo de las estrellas</h2>
-                <div id="poem-content" class="text-sm text-zinc-200 leading-relaxed italic mb-6 min-h-[100px] flex items-center justify-center text-center">
-                    <button onclick="showFixedPoem(event)" class="bg-rose-600 hover:bg-rose-700 text-white px-6 py-3 rounded-full font-bold transition-all transform hover:scale-105">
-                        Leer Poema Mágico ✨
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- PÁGINA 4: GALERÍA -->
-        <section id="v4" class="view">
-            <h2 class="romantic text-5xl mb-8">Nuestros Momentos</h2>
-            <div class="grid grid-cols-2 gap-2 max-w-xs">
-                <div class="h-32 bg-zinc-800 rounded-lg photo-frame -rotate-3 overflow-hidden">
-                    <img src="https://i.ibb.co/B2pKSGPV/image.jpg">
-                </div>
-                <div class="h-32 bg-zinc-800 rounded-lg photo-frame rotate-6 overflow-hidden mt-4">
-                    <img src="https://i.ibb.co/S4rT2M9G/image.jpg">
-                </div>
-                <div class="h-32 bg-zinc-800 rounded-lg photo-frame rotate-2 overflow-hidden">
-                    <img src="https://i.ibb.co/39nHM1L6/image.jpg">
-                </div>
-                <div class="h-32 bg-zinc-800 rounded-lg photo-frame -rotate-6 overflow-hidden -mt-4">
-                    <img src="https://i.ibb.co/B2pKSGPV/image.jpg">
-                </div>
-            </div>
-            <p class="mt-8 text-xs text-zinc-500 italic">Eres el mejor paisaje del viaje...</p>
-        </section>
-
-        <!-- PÁGINA 5: PROMESA -->
-        <section id="v5" class="view">
-            <div class="glass p-8 w-full max-w-md flex flex-col items-center">
-                <h2 class="romantic text-rose-500 text-5xl mb-6">Mi Promesa</h2>
-                <div class="w-16 h-1 bg-rose-500 mb-8 rounded-full"></div>
-                <p class="text-lg leading-relaxed text-zinc-200 italic">
-                    "Prometo seguir siendo tu equipo, tu refugio y la persona que celebre cada uno de tus logros como si fueran míos."
-                </p>
-                <div class="mt-8 text-xs uppercase text-rose-400 tracking-[0.4em] font-bold">Hoy y siempre</div>
-            </div>
-        </section>
-
-        <!-- PÁGINA 6: CARTA -->
-        <section id="v6" class="view">
-            <div class="glass p-6 max-w-sm text-left relative">
-                <div class="absolute -top-4 -left-4 text-4xl">💌</div>
-                <h2 class="romantic text-3xl text-rose-500 mb-4">¡Feliz Cumpleaños!</h2>
-                <p class="text-sm text-zinc-300 leading-relaxed">
-                    Hoy el mundo celebra que nació la mujer más increíble. Eres luz, eres magia y eres el viaje que nunca quiero terminar. Gracias por dejarme ser parte de tu vida y por estos 1409 días de felicidad absoluta. Espero que este día sea tan hermoso como tu corazón.
-                </p>
-                <p class="mt-4 text-right romantic text-2xl text-rose-400">Te amo infinitamente.</p>
-            </div>
-        </section>
-
-        <!-- PÁGINA 7: CIERRE -->
-        <section id="v7" class="view bg-black">
-            <h2 class="romantic text-7xl text-rose-500">¡Disfruta tu día!</h2>
-            <p class="mt-6 text-zinc-500 italic">Eres lo mejor que me ha pasado...</p>
-            <button onclick="reset(event)" class="mt-20 text-xs text-zinc-700 uppercase tracking-widest border border-zinc-800 px-6 py-2 rounded-full">Ver de nuevo</button>
-        </section>
-
+    <!-- Ambient glowing backgrounds in shades of blue -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute top-10 left-10 w-72 h-72 bg-blue-600/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-20 right-10 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/3 left-1/2 -translate-x-1/2 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl"></div>
     </div>
 
-    <script>
-        let currentView = 1;
-        const totalViews = 7;
-        const audio = document.getElementById('mainAudio');
-        let audioStarted = false;
+    <!-- Top Bar with celebration context -->
+    <header class="relative z-10 px-6 py-4 flex justify-between items-center border-b border-blue-900/30 backdrop-blur-md bg-slate-950/40">
+        <div class="flex items-center gap-2">
+            <span class="text-xl">🏐</span>
+            <h1 class="font-bold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-sky-300">4 AÑOS DE NOSOTROS</h1>
+            <span class="text-xl">🎤</span>
+        </div>
+        <div class="bg-blue-950/80 border border-blue-500/40 px-3 py-1 rounded-full text-xs font-semibold text-blue-300 shadow-lg animate-pulse">
+            03/Junio 💙
+        </div>
+    </header>
 
-        function showFixedPoem(e) {
-            e.stopPropagation();
-            const container = document.getElementById('poem-content');
-            container.innerHTML = `
-                <p class="fade-in text-zinc-200">
-                    Mil cuatrocientos nueve días,<br>
-                    recorriendo este camino a tu lado.<br>
-                    Fuiste turista en mi alma,<br>
-                    y hoy eres el lugar donde me he quedado.<br><br>
-                    Cada foto es un mundo,<br>
-                    cada risa es mi canción favorita.<br>
-                    Feliz cumpleaños, mi amor,<br>
-                    mi compañera, mi turista infinita.
-                </p>
-            `;
-        }
+    <main class="relative z-10 flex-1 flex flex-col justify-center px-4 py-6 max-w-md mx-auto w-full">
+        
+        <!-- PESTAÑA 1: BIENVENIDA & CUENTA REGRESIVA -->
+        <div id="tab1" class="tab-content active space-y-6 text-center">
+            <div class="relative inline-block my-4">
+                <div class="absolute inset-0 bg-blue-500/20 rounded-full filter blur-md animate-pulse"></div>
+                <!-- Interactive Central Mascot: Volleyball shaped like a heart/with a heart outline -->
+                <div class="relative w-36 h-36 mx-auto bg-gradient-to-tr from-blue-700 via-blue-500 to-sky-300 rounded-full flex items-center justify-center border-4 border-sky-200 shadow-2xl animate-bounce-slow cursor-pointer" onclick="celebrateHearts()">
+                    <div class="absolute inset-1 border border-white/20 rounded-full"></div>
+                    <svg viewBox="0 0 100 100" class="w-24 h-24 text-white opacity-90">
+                        <!-- Custom volleyball curved lines with a heart at the center -->
+                        <path d="M 50 10 A 40 40 0 0 1 90 50 A 40 40 0 0 1 50 90 A 40 40 0 0 1 10 50 A 40 40 0 0 1 50 10 Z" fill="none" stroke="currentColor" stroke-width="2.5"/>
+                        <path d="M 50 10 C 50 35, 35 50, 10 50" fill="none" stroke="currentColor" stroke-width="2"/>
+                        <path d="M 90 50 C 65 50, 50 65, 50 90" fill="none" stroke="currentColor" stroke-width="2"/>
+                        <path d="M 50 10 C 50 35, 65 50, 90 50" fill="none" stroke="currentColor" stroke-width="2"/>
+                        <path d="M 10 50 C 35 50, 50 65, 50 90" fill="none" stroke="currentColor" stroke-width="2"/>
+                        <!-- Heart in center -->
+                        <path d="M 50 43 C 48 38, 42 38, 42 43 C 42 48, 50 54, 50 54 C 50 54, 58 48, 58 43 C 58 38, 52 38, 50 43 Z" fill="#60a5fa"/>
+                    </svg>
+                    <span class="absolute bottom-1 bg-blue-900/90 text-[10px] text-sky-200 px-2 py-0.5 rounded-full border border-sky-400/30">¡Tócame!</span>
+                </div>
+            </div>
 
-        // Función mejorada para activar el audio
-        function handleGlobalClick(e) {
-            if (!audioStarted) {
-                // Forzamos la carga y reproducción
-                audio.load();
-                const playPromise = audio.play();
+            <div class="space-y-2">
+                <h2 class="romantic-font text-5xl text-sky-300 neon-glow">¡Felices 4 Años!</h2>
+                <p class="text-sm text-slate-300 font-light px-4">Cumplimos 4 años amándonos, compartiendo risas, partidos y canciones. Eres mi persona favorita.</p>
+            </div>
+
+            <!-- Stats grid style countdown / counting up our time -->
+            <div class="grid grid-cols-2 gap-3 px-2">
+                <div class="bg-blue-950/40 border border-blue-900/60 p-3 rounded-2xl backdrop-blur-sm">
+                    <span class="block text-2xl font-bold text-sky-300">48</span>
+                    <span class="text-[10px] uppercase tracking-wider text-slate-400">Meses Juntos</span>
+                </div>
+                <div class="bg-blue-950/40 border border-blue-900/60 p-3 rounded-2xl backdrop-blur-sm">
+                    <span class="block text-2xl font-bold text-sky-300">1,461</span>
+                    <span class="text-[10px] uppercase tracking-wider text-slate-400">Días de Amor</span>
+                </div>
+                <div class="bg-blue-950/40 border border-blue-900/60 p-3 rounded-2xl backdrop-blur-sm">
+                    <span class="block text-2xl font-bold text-sky-300">35,064</span>
+                    <span class="text-[10px] uppercase tracking-wider text-slate-400">Horas Felices</span>
+                </div>
+                <div class="bg-blue-950/40 border border-blue-900/60 p-3 rounded-2xl backdrop-blur-sm">
+                    <span class="block text-2xl font-bold text-sky-300">Incalculable</span>
+                    <span class="text-[10px] uppercase tracking-wider text-slate-400">Ganas de verte</span>
+                </div>
+            </div>
+
+            <p class="text-[11px] text-blue-400/80 animate-pulse italic">Toca "Siguiente" o desliza la pantalla hacia la izquierda para ver más sorpresas ➜</p>
+        </div>
+
+
+        <!-- PESTAÑA 2: EL VÓLEY (TU PASIÓN) -->
+        <div id="tab2" class="tab-content space-y-6">
+            <div class="text-center space-y-2">
+                <span class="inline-block px-3 py-1 bg-blue-900/50 border border-blue-700/50 rounded-full text-xs text-sky-300 font-semibold">Tu Deporte Favorito 🏐</span>
+                <h3 class="romantic-font text-4xl text-sky-200">El Saque Perfecto</h3>
+                <p class="text-xs text-slate-300 max-w-xs mx-auto">Así como dominas la cancha de vóley, ¡dominaste por completo mi corazón! Juega a hacer unos toques de balón amorosos.</p>
+            </div>
+
+            <!-- Interactive Mini Volleyball court / Clicker -->
+            <div class="relative w-full h-64 bg-slate-950/60 rounded-3xl border border-blue-500/30 overflow-hidden flex flex-col justify-between p-4 shadow-inner">
+                <!-- Sky Background in the court -->
+                <div class="absolute inset-0 bg-gradient-to-b from-sky-900/30 to-blue-950/60 pointer-events-none"></div>
+                <!-- Sun outline -->
+                <div class="absolute top-4 right-4 w-12 h-12 rounded-full border border-sky-400/20 pointer-events-none"></div>
                 
-                if (playPromise !== undefined) {
-                    playPromise.then(() => {
-                        audioStarted = true;
-                        console.log("Audio iniciado correctamente");
-                    }).catch(error => {
-                        console.log("Error al reproducir audio:", error);
-                    });
+                <!-- Score & Highscore -->
+                <div class="relative z-10 flex justify-between text-xs text-sky-300 font-bold">
+                    <span>Toques: <span id="voleyScore" class="text-white text-sm">0</span></span>
+                    <span>Récord: <span id="voleyHigh" class="text-white text-sm">0</span></span>
+                </div>
+
+                <!-- Net line -->
+                <div class="absolute bottom-0 inset-x-0 h-16 border-t-2 border-dashed border-white/20 flex justify-center pointer-events-none">
+                    <div class="w-1 bg-white/40 h-full"></div>
+                </div>
+
+                <!-- Ball element that bounces -->
+                <div id="voleyBall" class="absolute w-12 h-12 bg-gradient-to-tr from-sky-100 to-white rounded-full flex items-center justify-center border-2 border-blue-400 cursor-pointer shadow-lg select-none transition-transform active:scale-95" style="bottom: 80px; left: calc(50% - 24px);">
+                    <svg viewBox="0 0 100 100" class="w-8 h-8 text-blue-900">
+                        <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="4"/>
+                        <path d="M 50 5 C 50 35, 35 50, 5 50" fill="none" stroke="currentColor" stroke-width="3"/>
+                        <path d="M 95 50 C 65 50, 50 65, 50 95" fill="none" stroke="currentColor" stroke-width="3"/>
+                        <path d="M 50 5 C 50 35, 65 50, 95 50" fill="none" stroke="currentColor" stroke-width="3"/>
+                        <path d="M 5 50 C 35 50, 50 65, 50 95" fill="none" stroke="currentColor" stroke-width="3"/>
+                    </svg>
+                </div>
+
+                <!-- Target zone helper -->
+                <div class="relative z-10 text-center pointer-events-none">
+                    <span class="text-[10px] text-slate-400 italic">¡Haz clic o toca el balón rápido para mantenerlo en el aire!</span>
+                </div>
+            </div>
+
+            <!-- Volleyball Love Quote -->
+            <div class="p-3 bg-blue-900/20 border border-blue-800/40 rounded-2xl text-center">
+                <p class="text-xs text-blue-200 italic">"No importa la fuerza del remate de la vida, siempre formaremos la mejor defensa y el ataque más perfecto juntos."</p>
+            </div>
+        </div>
+
+
+        <!-- PESTAÑA 3: TU VOZ (CANTAR) -->
+        <div id="tab3" class="tab-content space-y-6">
+            <div class="text-center space-y-2">
+                <span class="inline-block px-3 py-1 bg-blue-900/50 border border-blue-700/50 rounded-full text-xs text-sky-300 font-semibold">Tu Talento: Cantar 🎤</span>
+                <h3 class="romantic-font text-4xl text-sky-200">Tu Melodía en mi Vida</h3>
+                <p class="text-xs text-slate-300 max-w-xs mx-auto">Me encanta cuando cantas. Para mí, tu voz es la canción más hermosa del mundo entero. ¡Toca las teclas para cantar!</p>
+            </div>
+
+            <!-- Virtual Romantic Piano Synth -->
+            <div class="bg-slate-950/80 p-4 rounded-3xl border border-sky-500/30 space-y-4 shadow-xl">
+                <div class="flex justify-between items-center px-1">
+                    <span class="text-[11px] text-sky-300 font-bold uppercase tracking-wider"><i class="fa-solid fa-music mr-1"></i> Piano Azul de Amor</span>
+                    <span class="text-[10px] text-slate-400 bg-slate-900 px-2 py-0.5 rounded-md">Prueba un acorde</span>
+                </div>
+                
+                <!-- Piano Keys -->
+                <div class="flex justify-center relative h-32 w-full rounded-xl overflow-hidden bg-slate-900 border border-slate-800">
+                    <!-- White keys -->
+                    <button class="flex-1 bg-gradient-to-b from-white to-slate-200 border-r border-slate-300 rounded-b-md active:bg-blue-200 h-full flex flex-col justify-end pb-2 items-center text-[10px] text-slate-800 font-bold focus:outline-none" onclick="playNote(261.63, 'C')">Do</button>
+                    <button class="flex-1 bg-gradient-to-b from-white to-slate-200 border-r border-slate-300 rounded-b-md active:bg-blue-200 h-full flex flex-col justify-end pb-2 items-center text-[10px] text-slate-800 font-bold focus:outline-none" onclick="playNote(293.66, 'D')">Re</button>
+                    <button class="flex-1 bg-gradient-to-b from-white to-slate-200 border-r border-slate-300 rounded-b-md active:bg-blue-200 h-full flex flex-col justify-end pb-2 items-center text-[10px] text-slate-800 font-bold focus:outline-none" onclick="playNote(329.63, 'E')">Mi</button>
+                    <button class="flex-1 bg-gradient-to-b from-white to-slate-200 border-r border-slate-300 rounded-b-md active:bg-blue-200 h-full flex flex-col justify-end pb-2 items-center text-[10px] text-slate-800 font-bold focus:outline-none" onclick="playNote(349.23, 'F')">Fa</button>
+                    <button class="flex-1 bg-gradient-to-b from-white to-slate-200 border-r border-slate-300 rounded-b-md active:bg-blue-200 h-full flex flex-col justify-end pb-2 items-center text-[10px] text-slate-800 font-bold focus:outline-none" onclick="playNote(392.00, 'G')">Sol</button>
+                    <button class="flex-1 bg-gradient-to-b from-white to-slate-200 border-r border-slate-300 rounded-b-md active:bg-blue-200 h-full flex flex-col justify-end pb-2 items-center text-[10px] text-slate-800 font-bold focus:outline-none" onclick="playNote(440.00, 'A')">La</button>
+                    <button class="flex-1 bg-gradient-to-b from-white to-slate-200 border-r border-slate-300 rounded-b-md active:bg-blue-200 h-full flex flex-col justify-end pb-2 items-center text-[10px] text-slate-800 font-bold focus:outline-none" onclick="playNote(493.88, 'B')">Si</button>
+                    <button class="flex-1 bg-gradient-to-b from-white to-slate-200 rounded-b-md active:bg-blue-200 h-full flex flex-col justify-end pb-2 items-center text-[10px] text-slate-800 font-bold focus:outline-none" onclick="playNote(523.25, 'C2')">Do+</button>
+
+                    <!-- Black keys positioned absolutely (pure visuals that play sharp keys) -->
+                    <button class="absolute w-6 h-20 bg-slate-950 rounded-b-sm border-b-2 border-slate-700 active:bg-blue-800 focus:outline-none" style="left: 8.5%;" onclick="playNote(277.18, 'C#')"></button>
+                    <button class="absolute w-6 h-20 bg-slate-950 rounded-b-sm border-b-2 border-slate-700 active:bg-blue-800 focus:outline-none" style="left: 21%;" onclick="playNote(311.13, 'D#')"></button>
+                    <!-- gap -->
+                    <button class="absolute w-6 h-20 bg-slate-950 rounded-b-sm border-b-2 border-slate-700 active:bg-blue-800 focus:outline-none" style="left: 46%;" onclick="playNote(369.99, 'F#')"></button>
+                    <button class="absolute w-6 h-20 bg-slate-950 rounded-b-sm border-b-2 border-slate-700 active:bg-blue-800 focus:outline-none" style="left: 58.5%;" onclick="playNote(415.30, 'G#')"></button>
+                    <button class="absolute w-6 h-20 bg-slate-950 rounded-b-sm border-b-2 border-slate-700 active:bg-blue-800 focus:outline-none" style="left: 71%;" onclick="playNote(466.16, 'A#')"></button>
+                </div>
+
+                <div class="text-center">
+                    <span id="noteDisplay" class="text-sm font-semibold tracking-widest text-blue-400 bg-blue-950 border border-blue-900/60 px-3 py-1 rounded-full inline-block min-w-[70px] h-7">Toca una tecla</span>
+                </div>
+            </div>
+
+            <!-- Lyric Box for Singing Along -->
+            <div class="bg-blue-900/10 border border-blue-800/30 rounded-2xl p-4 text-center space-y-1">
+                <span class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Nuestra Canción</span>
+                <p class="text-sm text-sky-100 italic font-semibold">"Tú eres mi melodía favorita..."</p>
+                <p class="text-xs text-slate-400">Te prometo seguir cantándole a nuestro amor por muchísimos años más.</p>
+            </div>
+        </div>
+
+
+        <!-- PESTAÑA 4: ÁLBUM DE RECUERDOS -->
+        <div id="tab4" class="tab-content space-y-6">
+            <div class="text-center space-y-2">
+                <span class="inline-block px-3 py-1 bg-blue-900/50 border border-blue-700/50 rounded-full text-xs text-sky-300 font-semibold">Galería de Recuerdos 📸</span>
+                <h3 class="romantic-font text-4xl text-sky-200">Nuestros Momentos</h3>
+                <p class="text-xs text-slate-300 max-w-xs mx-auto">4 años se resumen en incontables sonrisas, abrazos y recuerdos inolvidables guardados en mi corazón.</p>
+            </div>
+
+            <!-- Polaroid Grid Slider -->
+            <div class="space-y-4">
+                <div class="relative bg-slate-900/80 border border-blue-900/40 p-3 rounded-2xl flex flex-col items-center shadow-lg">
+                    <!-- Custom SVG Photo illustration referencing volleyball & singing & love -->
+                    <div id="polaroid-image" class="w-full h-44 bg-gradient-to-br from-blue-950 via-sky-950 to-blue-900 rounded-lg flex items-center justify-center relative overflow-hidden transition-all duration-300">
+                        <div class="absolute inset-0 flex flex-col items-center justify-center space-y-2">
+                            <span id="polaroid-emoji" class="text-5xl animate-bounce-slow">💙</span>
+                            <span id="polaroid-overlay-text" class="text-xs text-blue-300/80 tracking-widest uppercase font-semibold">Momento Especial</span>
+                        </div>
+                    </div>
+                    <!-- Caption -->
+                    <div class="mt-4 text-center w-full">
+                        <p id="polaroid-title" class="romantic-font text-2xl text-sky-200">El día que nos conocimos</p>
+                        <p id="polaroid-desc" class="text-xs text-slate-400 mt-1 px-4">Donde empezó la aventura más bonita de mi vida.</p>
+                    </div>
+                </div>
+
+                <!-- Navigation dot indicators / Mini selection thumbnails -->
+                <div class="flex justify-center gap-2 mt-2">
+                    <button onclick="changePolaroid(0)" class="polaroid-dot w-2.5 h-2.5 rounded-full bg-blue-500 transition-colors"></button>
+                    <button onclick="changePolaroid(1)" class="polaroid-dot w-2.5 h-2.5 rounded-full bg-blue-900 transition-colors"></button>
+                    <button onclick="changePolaroid(2)" class="polaroid-dot w-2.5 h-2.5 rounded-full bg-blue-900 transition-colors"></button>
+                    <button onclick="changePolaroid(3)" class="polaroid-dot w-2.5 h-2.5 rounded-full bg-blue-900 transition-colors"></button>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- PESTAÑA 5: CARTA DE AMOR & DETALLE FINAL -->
+        <div id="tab5" class="tab-content space-y-6">
+            <div class="text-center space-y-2">
+                <span class="inline-block px-3 py-1 bg-blue-900/50 border border-blue-700/50 rounded-full text-xs text-sky-300 font-semibold">Para Ella, Con Amor ✉️</span>
+                <h3 class="romantic-font text-4xl text-sky-200">Una Promesa de Amor</h3>
+                <p class="text-xs text-slate-300 max-w-xs mx-auto">Toca la carta para abrirla y leer lo que mi corazón siente por ti hoy.</p>
+            </div>
+
+            <!-- Envelope to Letter Animation -->
+            <div class="relative flex justify-center py-4">
+                <!-- Outer envelope box -->
+                <div id="envelope-wrapper" class="relative w-64 h-56 bg-gradient-to-br from-blue-900 to-sky-900 rounded-2xl shadow-2xl border border-blue-400/30 flex items-center justify-center cursor-pointer transform transition-transform duration-500 hover:scale-105 active:scale-95" onclick="openLetter()">
+                    
+                    <!-- Seal button -->
+                    <div id="seal" class="absolute z-20 w-16 h-16 bg-gradient-to-tr from-blue-500 to-sky-300 rounded-full border-4 border-slate-900 shadow-xl flex items-center justify-center text-slate-950 animate-pulse transition-opacity duration-300">
+                        <i class="fa-solid fa-heart text-2xl text-blue-950"></i>
+                    </div>
+
+                    <!-- Envelope flap shapes in SVGs -->
+                    <div class="absolute inset-0 flex flex-col justify-between pointer-events-none">
+                        <div class="w-full h-1/2 border-b-2 border-white/10 rounded-t-2xl bg-white/5 backdrop-blur-[1px]"></div>
+                        <div class="w-full h-1/2 rounded-b-2xl"></div>
+                    </div>
+
+                    <!-- Inner Letter (hidden initially, slides up) -->
+                    <div id="letter-content" class="absolute inset-x-2 bottom-2 top-2 bg-gradient-to-b from-sky-50 to-white text-slate-900 rounded-xl p-4 shadow-2xl opacity-0 transform translate-y-full pointer-events-none transition-all duration-700 overflow-y-auto space-y-3 z-30">
+                        <div class="text-right text-[10px] text-slate-500 font-semibold italic">03 de Junio, 2026</div>
+                        <h4 class="romantic-font text-3xl text-blue-900 border-b border-blue-100 pb-1">Mi niña hermosa,</h4>
+                        <p class="text-xs text-slate-700 leading-relaxed">
+                            Hoy cumplimos 4 años juntos, y no puedo evitar recordar la primera vez que te vi. Me enamoré de tu sonrisa, de tu forma de ser y de esa increíble pasión con la que juegas cada partido de vóley y con la que interpretas tus canciones favoritas.
+                        </p>
+                        <p class="text-xs text-slate-700 leading-relaxed">
+                            Gracias por ser mi cómplice, mi apoyo incondicional y la voz que calma todas mis tormentas. Prometo seguir celebrando cada punto ganado y cada sueño que tengas como si fuera mío. ¡Por muchos años más llenos de amor y felicidad!
+                        </p>
+                        <div class="text-right pt-2 border-t border-slate-100">
+                            <span class="romantic-font text-2xl text-blue-700">Te amo para siempre 💙</span>
+                        </div>
+                    </div>
+
+                    <!-- Confetti launch target inside -->
+                    <div id="confetti-anchor" class="absolute top-1/2 left-1/2"></div>
+                </div>
+            </div>
+
+            <!-- Closing Action Buttons -->
+            <div id="closing-note" class="text-center opacity-0 transition-opacity duration-500 max-w-xs mx-auto space-y-3">
+                <p class="text-[11px] text-sky-300/80 italic font-semibold">"Siempre serás mi mejor saque y mi canción favorita."</p>
+                <button onclick="launchHugeCelebration()" class="px-5 py-2.5 bg-gradient-to-r from-blue-600 to-sky-500 hover:from-blue-700 hover:to-sky-600 rounded-full font-bold text-sm text-white shadow-lg active:scale-95 transition-all w-full flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-sparkles"></i> ¡Lanzar Fuegos Artificiales! 🎉
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Swipe Guide Area overlay just to listen swipe events across entire body container -->
+    <div id="swipeArea" class="fixed inset-y-16 inset-x-0 pointer-events-none z-0"></div>
+
+    <!-- Tab Controls / Touch Friendly Bottom Bar -->
+    <footer class="fixed bottom-0 inset-x-0 bg-slate-950/90 border-t border-blue-900/40 backdrop-blur-md z-40 py-2 px-3 flex flex-col items-center gap-2">
+        <!-- Progress Pills -->
+        <div class="flex justify-center gap-1.5 w-full max-w-xs px-4">
+            <span id="pills-1" class="h-1 rounded-full flex-1 bg-blue-500 transition-all duration-300"></span>
+            <span id="pills-2" class="h-1 rounded-full flex-1 bg-blue-900 transition-all duration-300"></span>
+            <span id="pills-3" class="h-1 rounded-full flex-1 bg-blue-900 transition-all duration-300"></span>
+            <span id="pills-4" class="h-1 rounded-full flex-1 bg-blue-900 transition-all duration-300"></span>
+            <span id="pills-5" class="h-1 rounded-full flex-1 bg-blue-900 transition-all duration-300"></span>
+        </div>
+
+        <div class="flex justify-between items-center w-full max-w-sm px-2">
+            <!-- Back Button -->
+            <button onclick="prevTab()" class="px-3 py-2 text-sky-400 hover:text-white rounded-xl active:bg-blue-950/60 transition-colors flex items-center gap-1 text-xs">
+                <i class="fa-solid fa-chevron-left"></i> Atrás
+            </button>
+
+            <!-- Current Tab Tag indicators -->
+            <div class="flex gap-4">
+                <span id="tab-indicator-text" class="text-xs font-semibold text-sky-300 bg-blue-950/80 px-4 py-1.5 rounded-full border border-blue-900/60 shadow-inner">
+                    Pestaña 1/5
+                </span>
+            </div>
+
+            <!-- Next Button -->
+            <button id="nextBtn" onclick="nextTab()" class="px-5 py-2 bg-gradient-to-r from-blue-600 to-sky-500 active:from-blue-700 hover:to-sky-400 text-white font-semibold rounded-full active:scale-95 transition-all text-xs flex items-center gap-1.5 shadow-md">
+                Siguiente <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </div>
+    </footer>
+
+    <script>
+        /* STATE VARIABLES */
+        let currentTab = 1;
+        const totalTabs = 5;
+
+        // Sound settings (Web Audio API)
+        let audioCtx = null;
+
+        // Volleyball mini-game settings
+        let score = 0;
+        let highscore = 0;
+        let voleyX = 50; // percentage
+        let voleyY = 80; // pixels from bottom
+        let voleyVX = 0;
+        let voleyVY = 0;
+        const gravity = 0.4;
+        let gameTimer = null;
+        let gameActive = false;
+
+        // Polaroid items array
+        const polaroids = [
+            {
+                emoji: "👩‍❤️‍👨",
+                text: "NUESTRO COMIENZO",
+                title: "Donde empezó todo",
+                desc: "Hace exactamente 4 años tomamos la mejor decisión de nuestras vidas. ¡Un 3 de Junio inolvidable!",
+                color: "from-blue-950 via-sky-950 to-blue-900"
+            },
+            {
+                emoji: "🏐💙",
+                text: "TU REINA DE LA CANCHA",
+                title: "Verte jugar es un arte",
+                desc: "Me encanta verte brillar en el vóley, tu determinación y energía en cada punto me enamora cada día más.",
+                color: "from-blue-900 via-blue-800 to-sky-900"
+            },
+            {
+                emoji: "🎤✨",
+                text: "CANTANDO JUNTOS",
+                title: "Tu voz es magia",
+                desc: "Cada vez que cantas con esa hermosa voz, el mundo se detiene y solo importa tu hermosa melodía.",
+                color: "from-sky-950 via-blue-950 to-cyan-900"
+            },
+            {
+                emoji: "💍♾️",
+                text: "PROMESAS DE AMOR",
+                title: "Por muchos años más",
+                desc: "Cuatro años son solo el calentamiento de toda una vida maravillosa que nos espera por delante.",
+                color: "from-blue-950 via-sky-900 to-slate-900"
+            }
+        ];
+        let currentPolaroidIndex = 0;
+
+
+        // Tab switching controller
+        function showTab(tabNumber) {
+            // Update UI tabs visible state
+            for(let i = 1; i <= totalTabs; i++) {
+                const el = document.getElementById(`tab${i}`);
+                const pill = document.getElementById(`pills-${i}`);
+                if(i === tabNumber) {
+                    el.classList.add('active');
+                    pill.classList.remove('bg-blue-900');
+                    pill.classList.add('bg-blue-500', 'w-8'); // highlight active pill
+                } else {
+                    el.classList.remove('active');
+                    pill.classList.remove('bg-blue-500', 'w-8');
+                    pill.classList.add('bg-blue-900');
                 }
             }
-            
-            // Si el clic no fue en un botón, pasamos de página
-            if (e.target.tagName === 'BUTTON' || e.target.closest('button')) return;
-            if (currentView < totalViews) nextView();
-        }
 
-        function nextView() {
-            const current = document.getElementById(`v${currentView}`);
-            currentView++;
-            const next = document.getElementById(`v${currentView}`);
-            current.style.transform = "translateY(-20px)";
-            current.classList.remove('active');
-            setTimeout(() => {
-                next.classList.add('active');
-                updateProgress();
-            }, 300);
-        }
-
-        function reset(e) {
-            e.stopPropagation();
-            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-            currentView = 1;
-            document.getElementById('v1').classList.add('active');
-            updateProgress();
-        }
-
-        function updateProgress() {
-            const percent = (currentView / totalViews) * 100;
-            const progressBar = document.getElementById('progress');
-            if (progressBar) progressBar.style.width = `${percent}%`;
-        }
-
-        const TARGET_DAYS = 1409;
-        const startDate = new Date();
-        startDate.setDate(startDate.getDate() - TARGET_DAYS);
-        function updateTimer() {
-            const now = new Date();
-            const diff = now - startDate;
-            const dElem = document.getElementById('days');
-            const hElem = document.getElementById('hours');
-            if (dElem) dElem.innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
-            if (hElem) hElem.innerText = Math.floor((diff / (1000 * 60 * 60)) % 24);
-        }
-        setInterval(updateTimer, 1000);
-        updateTimer();
-
-        const canvas = document.getElementById('canvas-hearts');
-        const ctx = canvas.getContext('2d');
-        let particles = [];
-        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-        window.addEventListener('resize', resize);
-        resize();
-        class Particle {
-            constructor() { this.reset(); }
-            reset() {
-                this.x = Math.random() * canvas.width;
-                this.y = canvas.height + 20;
-                this.size = Math.random() * 15 + 5;
-                this.speed = Math.random() * 1 + 0.5;
-                this.opacity = Math.random() * 0.5;
+            // Update footer info
+            document.getElementById('tab-indicator-text').innerText = `Pestaña ${tabNumber}/5`;
+            const nextBtn = document.getElementById('nextBtn');
+            if(tabNumber === totalTabs) {
+                nextBtn.innerHTML = `Terminar <i class="fa-solid fa-check"></i>`;
+            } else {
+                nextBtn.innerHTML = `Siguiente <i class="fa-solid fa-chevron-right"></i>`;
             }
-            draw() { ctx.fillStyle = `rgba(255, 45, 85, ${this.opacity})`; ctx.font = `${this.size}px serif`; ctx.fillText('❤️', this.x, this.y); }
-            update() { this.y -= this.speed; if (this.y < -20) this.reset(); }
+
+            // Trigger specific actions on tab activation
+            if (tabNumber === 2) {
+                initVolleyballGame();
+            } else {
+                stopVolleyballGame();
+            }
+
+            if (tabNumber === 4) {
+                changePolaroid(0);
+            }
+
+            currentTab = tabNumber;
         }
-        function initParticles() { for (let i = 0; i < 30; i++) particles.push(new Particle()); }
-        function animate() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            particles.forEach(p => { p.update(); p.draw(); });
-            requestAnimationFrame(animate);
+
+        function nextTab() {
+            if (currentTab < totalTabs) {
+                showTab(currentTab + 1);
+            } else {
+                // Finale trigger
+                confetti({
+                    particleCount: 150,
+                    spread: 80,
+                    origin: { y: 0.6 }
+                });
+                showTab(1); // loop back to start
+            }
         }
-        initParticles();
-        animate();
+
+        function prevTab() {
+            if (currentTab > 1) {
+                showTab(currentTab - 1);
+            }
+        }
+
+
+        // Support swiping horizontally to switch tabs
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            const threshold = 60; // minimum distance to recognize as swipe
+            if (touchStartX - touchEndX > threshold) {
+                // Swiped Left -> go to Next tab
+                nextTab();
+            }
+            if (touchEndX - touchStartX > threshold) {
+                // Swiped Right -> go to Prev tab
+                prevTab();
+            }
+        }
+
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playNote(frequency, noteName) {
+            initAudio();
+            if (!audioCtx) return;
+
+            // Visual note display update
+            const noteDisplay = document.getElementById('noteDisplay');
+            noteDisplay.innerText = `Tocando: ${noteName}`;
+            noteDisplay.classList.add('scale-110', 'text-sky-300');
+            setTimeout(() => {
+                noteDisplay.classList.remove('scale-110');
+            }, 150);
+
+            // Create oscillators and gain nodes for a soft romantic synthesized sound
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+
+            osc.type = 'triangle'; // triangle has a softer, flute/singing like tone
+            osc.frequency.setValueAtTime(frequency, audioCtx.currentTime);
+
+            // Volume envelope
+            gainNode.gain.setValueAtTime(0.4, audioCtx.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 1.2);
+
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            osc.start();
+            osc.stop(audioCtx.currentTime + 1.2);
+        }
+
+
+        const voleyBall = document.getElementById('voleyBall');
+        const courtWidth = 100; // working in percentage
+
+        function initVolleyballGame() {
+            gameActive = true;
+            score = 0;
+            document.getElementById('voleyScore').innerText = score;
+            voleyX = 50;
+            voleyY = 40; // starts hovering
+            voleyVX = 0.5;
+            voleyVY = -2;
+            updateBallPosition();
+
+            // Run physics engine
+            if (gameTimer) clearInterval(gameTimer);
+            gameTimer = setInterval(gameLoop, 25);
+        }
+
+        function stopVolleyballGame() {
+            gameActive = false;
+            if (gameTimer) {
+                clearInterval(gameTimer);
+                gameTimer = null;
+            }
+        }
+
+        function gameLoop() {
+            if (!gameActive) return;
+
+            // Apply gravity
+            voleyVY += gravity;
+
+            // Move ball
+            voleyX += voleyVX;
+            // Translate Y to pixels
+            voleyY -= voleyVY;
+
+            // Boundary collision with sides
+            if (voleyX <= 5) {
+                voleyX = 5;
+                voleyVX = -voleyVX * 0.8;
+            }
+            if (voleyX >= 95) {
+                voleyX = 95;
+                voleyVX = -voleyVX * 0.8;
+            }
+
+            // Ball hits floor (Reset score)
+            if (voleyY <= 0) {
+                voleyY = 0;
+                voleyVY = 0;
+                voleyVX = 0;
+                if (score > highscore) {
+                    highscore = score;
+                    document.getElementById('voleyHigh').innerText = highscore;
+                }
+                score = 0;
+                document.getElementById('voleyScore').innerText = score;
+                // auto launch ball slowly to help user
+                setTimeout(() => {
+                    if (gameActive && score === 0 && voleyY === 0) {
+                        voleyY = 30;
+                        voleyVY = -1;
+                        voleyVX = (Math.random() - 0.5) * 2;
+                    }
+                }, 1500);
+            }
+
+            updateBallPosition();
+        }
+
+        function updateBallPosition() {
+            // Apply positioning styles dynamically
+            voleyBall.style.left = `calc(${voleyX}% - 24px)`;
+            voleyBall.style.bottom = `${voleyY + 60}px`; //offset for visual clearance
+        }
+
+        // Click interaction with ball
+        voleyBall.addEventListener('touchstart', spikeBall);
+        voleyBall.addEventListener('mousedown', spikeBall);
+
+        function spikeBall(e) {
+            e.preventDefault();
+            if (!gameActive) return;
+
+            // Keep sound feedback
+            playNote(349.23 + (score * 15), 'Vóley!');
+
+            // Hit physics calculation
+            // Hit directions depends on where the ball is relative to center touch/click
+            let hitPowerX = (Math.random() - 0.5) * 5;
+            voleyVX = hitPowerX;
+            voleyVY = -8 - Math.random() * 4; // bounces upward heavily
+
+            score++;
+            document.getElementById('voleyScore').innerText = score;
+
+            // Spark visual confetti instantly on hit
+            confetti({
+                particleCount: 8,
+                spread: 30,
+                origin: { 
+                    x: e.touches ? (e.touches[0].clientX / window.innerWidth) : (e.clientX / window.innerWidth),
+                    y: e.touches ? (e.touches[0].clientY / window.innerHeight) : (e.clientY / window.innerHeight)
+                },
+                colors: ['#3b82f6', '#60a5fa', '#ffffff']
+            });
+        }
+
+
+        function changePolaroid(index) {
+            currentPolaroidIndex = index;
+            const data = polaroids[index];
+
+            // Trigger animation effect
+            const container = document.getElementById('polaroid-image');
+            container.style.opacity = '0';
+            container.style.transform = 'scale(0.95)';
+
+            setTimeout(() => {
+                // Update text content and styling class
+                document.getElementById('polaroid-emoji').innerText = data.emoji;
+                document.getElementById('polaroid-overlay-text').innerText = data.text;
+                document.getElementById('polaroid-title').innerText = data.title;
+                document.getElementById('polaroid-desc').innerText = data.desc;
+                
+                // Reset classes & apply new background
+                container.className = `w-full h-44 bg-gradient-to-br ${data.color} rounded-lg flex items-center justify-center relative overflow-hidden transition-all duration-300`;
+                container.style.opacity = '1';
+                container.style.transform = 'scale(1)';
+            }, 250);
+
+            // Update dots
+            const dots = document.querySelectorAll('.polaroid-dot');
+            dots.forEach((dot, i) => {
+                if (i === index) {
+                    dot.classList.remove('bg-blue-900');
+                    dot.classList.add('bg-blue-500');
+                } else {
+                    dot.classList.remove('bg-blue-500');
+                    dot.classList.add('bg-blue-900');
+                }
+            });
+        }
+
+
+        function openLetter() {
+            const envelope = document.getElementById('envelope-wrapper');
+            const letter = document.getElementById('letter-content');
+            const seal = document.getElementById('seal');
+            const closingNote = document.getElementById('closing-note');
+
+            // Sound
+            playNote(523.25, 'C2');
+
+            // Open Animation
+            seal.style.opacity = '0';
+            setTimeout(() => {
+                seal.style.display = 'none';
+            }, 300);
+
+            letter.style.opacity = '1';
+            letter.style.transform = 'translateY(0)';
+            letter.style.pointerEvents = 'auto';
+
+            closingNote.classList.remove('opacity-0');
+            closingNote.classList.add('opacity-100');
+
+            // Spark confetti directly on letter opening
+            setTimeout(() => {
+                confetti({
+                    particleCount: 50,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0.1, y: 0.8 }
+                });
+                confetti({
+                    particleCount: 50,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 0.9, y: 0.8 }
+                });
+            }, 500);
+        }
+
+        // Tap celebration function for Pestaña 1
+        function celebrateHearts() {
+            confetti({
+                particleCount: 30,
+                spread: 45,
+                colors: ['#3b82f6', '#60a5fa', '#93c5fd', '#ffffff']
+            });
+            playNote(440, 'Amor');
+        }
+
+        function launchHugeCelebration() {
+            // Heart confetti bursts
+            var end = Date.now() + (4 * 1000); // 4 seconds of fireworks
+
+            (function frame() {
+                confetti({
+                    particleCount: 4,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#3b82f6', '#ffffff', '#60a5fa']
+                });
+                confetti({
+                    particleCount: 4,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#3b82f6', '#ffffff', '#60a5fa']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+
+        // Run setup once DOM fully loaded
+        window.onload = function() {
+            showTab(1);
+        }
     </script>
 </body>
 </html>
